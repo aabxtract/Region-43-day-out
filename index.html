@@ -171,7 +171,7 @@ footer{text-align:center;color:#ffd9de;font-size:13px;padding:6px 16px 40px}
 <div class="box red"><h3>Who can come</h3><p>Teenagers aged 13 to 19 from Osun Provinces 1, 4, 6, 10, 13, 15 and the Regional Headquarters.</p></div>
 <div class="box gold"><h3>When and where</h3><p>Saturday, 26 December 2026. RCCG Breakthrough Cathedral, Osogbo (Regional Headquarters). Arrive by 8:00 AM.</p></div>
 <div class="box"><h3>Families</h3><p>Every teen is placed in one of five families when they register: The Overcomers (white), The Redeemed (red), The Anointed (purple), The Witnesses (blue) and The Light Bearers (yellow). You'll compete together all day.</p></div>
-<div class="box gold"><h3>Dress code</h3><p>Yellow dress with a touch of anything Christmassy.</p></div>
+<div class="box gold"><h3>Dress code</h3><p>Wear your family colour, with any Christmas addition. Your family and its colour are on your final slip.</p></div>
 <div class="box"><h3>Fee</h3><p>₦[fee] per teen. Pay by transfer when you register, or pay at the check-in desk on the day.</p></div>
 <div class="box"><h3>What to bring</h3><p>Bible, notebook and pen, water bottle, your final slip and a happy heart.</p></div>
 <div class="box"><h3>Questions</h3><p>Reach the Teens Affairs coordinator in your province, or call [contact number].</p></div>
@@ -238,7 +238,7 @@ function renderStep3(r){
  $("step3").innerHTML='<div class="slip" style="background:#fff">'+HEAD+'<h3 style="margin-top:6px">Final slip: you\'re in!</h3>'+
  '<p style="margin:12px 0 4px;color:var(--muted)">Your family</p><span class="family" style="background:'+esc(r.fcolor)+';color:'+(/^#(ffffff|ffcf3f)$/i.test(r.fcolor)?'#111':'#fff')+'">'+esc(r.family)+'</span>'+
  '<dl>'+details(r)+'<dt>Payment</dt><dd>'+esc(payText(r))+'</dd>'+
- '<dt>Dress code</dt><dd>Yellow dress with a touch of anything Christmassy</dd>'+
+ '<dt>Dress code</dt><dd>'+esc(r.fwear)+' (your family colour), with any Christmas addition</dd>'+
  '<dt>Date</dt><dd>Saturday, 26 December 2026</dd><dt>Arrive by</dt><dd>8:00 AM at RCCG Breakthrough Cathedral, Osogbo</dd>'+
  '<dt>Bring</dt><dd>Bible, notebook and pen, water bottle, this slip and a happy heart</dd></dl>'+
  (r.token&&!r.offline&&typeof qrcode!=="undefined"?'<div style="display:flex;align-items:center;gap:14px;margin-top:14px;border-top:3px solid var(--line);padding-top:12px"><div style="width:120px;height:120px;flex:none;background:#fff">'+qrSvg(verifyUrl(r))+'</div><p style="margin:0;font-size:14px"><b>Scan at check-in.</b> This QR code shows your registration and payment status to the Teens Affairs team.</p></div>':'')+
