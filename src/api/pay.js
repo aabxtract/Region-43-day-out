@@ -1,4 +1,4 @@
-import { setup, getReg, saveReg, body, clean, send } from "../../lib/db.js";
+import { setup, getReg, saveReg, body, clean, send } from "../db.js";
 
 export async function onRequestPost({ request, env }) {
   try {

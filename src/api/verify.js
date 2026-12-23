@@ -1,4 +1,4 @@
-import { setup, getReg, clean, send, isAdmin } from "../../lib/db.js";
+import { setup, getReg, clean, send, isAdmin } from "../db.js";
 
 export async function onRequestGet({ request, env }) {
   try {

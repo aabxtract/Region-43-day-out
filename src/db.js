@@ -1,6 +1,6 @@
-// Cloudflare D1 helpers for Pages Functions.
-// Bind your D1 database to the Pages project with the variable name DB,
-// and add ADMIN_PASSWORD as an encrypted environment variable.
+// Cloudflare D1 helpers for the Worker.
+// The D1 database is bound as DB in wrangler.jsonc.
+// Add ADMIN_PASSWORD as a secret on the Worker.
 
 export const FAMILIES = [
   { name: "The Overcomers", color: "#ffffff", wear: "White" },
@@ -11,7 +11,7 @@ export const FAMILIES = [
 ];
 
 export function db(env) {
-  if (!env.DB) throw new Error("Database is not connected: bind a D1 database to this Pages project with the variable name DB.");
+  if (!env.DB) throw new Error("Database is not connected: bind a D1 database to this Worker as DB (see wrangler.jsonc).");
   return env.DB;
 }
 
@@ -49,7 +49,7 @@ export async function nextFamily(env) {
 
 export function isAdmin(request, env) {
   const pass = env.ADMIN_PASSWORD;
-  if (!pass) throw new Error("ADMIN_PASSWORD is not set in the Pages project's environment variables.");
+  if (!pass) throw new Error("ADMIN_PASSWORD is not set as a secret on the Worker (Settings, Variables and Secrets).");
   const enc = new TextEncoder();
   const a = enc.encode(request.headers.get("x-admin-key") || ""), b = enc.encode(pass);
   if (a.length !== b.length) return false;

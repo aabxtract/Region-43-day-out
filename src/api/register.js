@@ -1,4 +1,4 @@
-import { setup, insertReg, nextFamily, body, clean, send, randomId, randomToken } from "../../lib/db.js";
+import { setup, insertReg, nextFamily, body, clean, send, randomId, randomToken } from "../db.js";
 
 const PROVINCES = ["Osun Province 1", "Osun Province 4", "Osun Province 6", "Osun Province 10", "Osun Province 13", "Osun Province 15", "Regional Headquarters"];
 
