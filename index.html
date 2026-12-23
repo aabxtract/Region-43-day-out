@@ -168,7 +168,7 @@ footer{text-align:center;color:#ffd9de;font-size:13px;padding:6px 16px 40px}
 <div class="about-grid">
 <div class="box red"><h3>Who can come</h3><p>Teenagers aged 13 to 19 from Osun Provinces 1, 4, 6, 10, 13, 15 and the Regional Headquarters.</p></div>
 <div class="box gold"><h3>When and where</h3><p>Saturday, 26 December 2026. RCCG Breakthrough Cathedral, Osogbo (Regional Headquarters). Arrive by 8:00 AM.</p></div>
-<div class="box"><h3>Families</h3><p>Every teen is placed in a family when they register. Each family has a colour, and you'll compete together all day.</p></div>
+<div class="box"><h3>Families</h3><p>Every teen is placed in one of five families when they register: The Overcomers (white), The Redeemed (red), The Anointed (purple), The Witnesses (blue) and The Light Bearers (yellow). Wear your family colour, and you'll compete together all day.</p></div>
 <div class="box"><h3>Fee</h3><p>₦[fee] per teen. Pay by transfer when you register, or pay at the check-in desk on the day.</p></div>
 <div class="box"><h3>What to bring</h3><p>Bible, notebook and pen, water bottle, your final slip and a happy heart.</p></div>
 <div class="box"><h3>Questions</h3><p>Reach the Teens Affairs coordinator in your province, or call [contact number].</p></div>
@@ -183,12 +183,11 @@ footer{text-align:center;color:#ffd9de;font-size:13px;padding:6px 16px 40px}
 var FEE="₦[fee]"; // TODO: set fee
 var BANK={name:"[Account name]",number:"[Account number]",bank:"[Bank name]"}; // TODO: set bank details
 var FAMILIES=[
- {name:"Bethlehem",color:"#d1132a",wear:"Red"},
- {name:"Nazareth",color:"#1f7a3d",wear:"Green"},
- {name:"Star of the East",color:"#c98a00",wear:"Gold or yellow"},
- {name:"Shepherds",color:"#2b5bb5",wear:"Blue"},
- {name:"Wise Men",color:"#6b2fa6",wear:"Purple"},
- {name:"Emmanuel",color:"#111111",wear:"White"}
+ {name:"The Overcomers",color:"#ffffff",wear:"White"},
+ {name:"The Redeemed",color:"#d1132a",wear:"Red"},
+ {name:"The Anointed",color:"#6b2fa6",wear:"Purple"},
+ {name:"The Witnesses",color:"#2b5bb5",wear:"Blue"},
+ {name:"The Light Bearers",color:"#ffcf3f",wear:"Yellow"}
 ];
 var KEY="r43-greatjoy-reg";
 var HEAD='<div class="slip-head"><span style="display:flex;gap:6px;align-items:center"><img src="images/logo-region43.png" alt="Region 43 Teens Affairs logo"><img src="images/logo-dtce.png" alt="DTCE Junior Church logo"></span><div style="text-align:right"><span style="display:block;font-size:18px;letter-spacing:1px">RCCG Region 43</span><span style="display:block;font-size:11px;letter-spacing:2px;color:var(--red)">DTCE · Teens Affairs</span><b>Great Joy</b>Regional December Day Out · 26 Dec 2026</div></div>';
@@ -234,7 +233,7 @@ function renderStep2(r){
 function finish(r){if(!r.family){var f=FAMILIES[hash(r.id+r.fullName)%FAMILIES.length];r.family=f.name;r.fcolor=f.color;r.fwear=f.wear}r.stage=3;save(r);renderStep3(r);step(3)}
 function renderStep3(r){
  $("step3").innerHTML='<div class="slip" style="background:#fff">'+HEAD+'<h3 style="margin-top:6px">Final slip: you\'re in!</h3>'+
- '<p style="margin:12px 0 4px;color:var(--muted)">Your family</p><span class="family" style="background:'+r.fcolor+'">'+esc(r.family)+'</span>'+
+ '<p style="margin:12px 0 4px;color:var(--muted)">Your family</p><span class="family" style="background:'+esc(r.fcolor)+';color:'+(/^#(ffffff|ffcf3f)$/i.test(r.fcolor)?'#111':'#fff')+'">'+esc(r.family)+'</span>'+
  '<dl>'+details(r)+'<dt>Payment</dt><dd>'+esc(payText(r))+'</dd>'+
  '<dt>Dress code</dt><dd>'+esc(r.fwear)+' top (your family colour) with a Christmas touch: a Santa hat, tinsel or a Christmas accessory. Decent jeans, trousers or skirt and comfortable shoes.</dd>'+
  '<dt>Date</dt><dd>Saturday, 26 December 2026</dd><dt>Arrive by</dt><dd>8:00 AM at RCCG Breakthrough Cathedral, Osogbo</dd>'+

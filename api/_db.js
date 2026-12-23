@@ -54,12 +54,11 @@ function clean(v, max = 120) {
 }
 
 const FAMILIES = [
-  { name: "Bethlehem", color: "#d1132a", wear: "Red" },
-  { name: "Nazareth", color: "#1f7a3d", wear: "Green" },
-  { name: "Star of the East", color: "#c98a00", wear: "Gold or yellow" },
-  { name: "Shepherds", color: "#2b5bb5", wear: "Blue" },
-  { name: "Wise Men", color: "#6b2fa6", wear: "Purple" },
-  { name: "Emmanuel", color: "#111111", wear: "White" },
+  { name: "The Overcomers", color: "#ffffff", wear: "White" },
+  { name: "The Redeemed", color: "#d1132a", wear: "Red" },
+  { name: "The Anointed", color: "#6b2fa6", wear: "Purple" },
+  { name: "The Witnesses", color: "#2b5bb5", wear: "Blue" },
+  { name: "The Light Bearers", color: "#ffcf3f", wear: "Yellow" },
 ];
 
 function send(res, code, data) {
