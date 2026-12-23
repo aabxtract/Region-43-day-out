@@ -27,8 +27,8 @@ body{margin:0;background:var(--bg);background-image:radial-gradient(rgba(255,255
 </svg>
 <style>
 .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bgfx svg{position:absolute;opacity:.55;image-rendering:pixelated;animation:floaty 9s ease-in-out infinite}
-.bgfx svg.snow{opacity:.45}
+.bgfx svg,.bgfx img{position:absolute;opacity:.6;image-rendering:pixelated;image-rendering:crisp-edges;animation:floaty 9s ease-in-out infinite}
+.bgfx .snow{opacity:.5}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(6deg)}}
 @media (prefers-reduced-motion: reduce){.bgfx svg{animation:none}}
 header,nav,main,section,footer{position:relative;z-index:1}
@@ -50,9 +50,9 @@ header,nav,main,section,footer{position:relative;z-index:1}
 <header>
 <div style="max-width:760px;margin:0 auto;padding:28px 16px 8px;text-align:center">
 <div style="display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111;border:3px solid #111;border-radius:16px;box-shadow:5px 5px 0 #111;padding:8px 14px;font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase">
-<span id="logo1" style="width:40px;height:40px;border:2px dashed #d1132a;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:#d1132a;letter-spacing:0;position:relative;overflow:hidden">LOGO<img src="images/logo-1.png" alt="Church logo" onerror="this.remove()" onload="this.parentNode.style.border='0'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff"></span>
+<img src="images/logo-region43.png" alt="Region 43 Teens Affairs logo" style="height:56px;width:auto;display:block">
 <span>RCCG · DTCE Region 43 · Teens Affairs</span>
-<span id="logo2" style="width:40px;height:40px;border:2px dashed #d1132a;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:#d1132a;letter-spacing:0;position:relative;overflow:hidden">LOGO<img src="images/logo-2.png" alt="Church logo" onerror="this.remove()" onload="this.parentNode.style.border='0'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff"></span>
+<img src="images/logo-dtce.png" alt="DTCE Junior Church logo" style="height:50px;width:auto;display:block">
 </div>
 <p style="margin:22px 0 0;color:#ffcf3f;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:13px">Regional December Day Out 2026</p>
 <h1 class="fancy" style="margin:4px 0 6px;font-size:64px;line-height:1;color:#fff;text-shadow:4px 4px 0 #111">Great Joy</h1>
@@ -147,7 +147,18 @@ input,select,textarea{border-radius:14px!important}
 .box h3{margin:0 0 6px;font-size:18px}
 .box p{margin:0}
 footer{text-align:center;color:#ffd9de;font-size:13px;padding:6px 16px 40px}
-@media print{header,nav,footer,.steps,.noprint{display:none!important}body{background:#fff}.panel{box-shadow:none;border:0;padding:0}}
+.slip-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.slip-head img{height:54px;width:auto}
+.slip-head div{text-align:center;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;line-height:1.3}
+.slip-head b{display:block;font-family:"Bagel Fat One","Arial Black",Arial,sans-serif;font-weight:400;font-size:20px;color:var(--red);letter-spacing:0;text-transform:none}
+@page{size:A5 portrait;margin:10mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,footer,.steps,.noprint,.bgfx,#aboutWrap,#regForm,.sub,h2{display:none!important}
+ body{background:#fff!important;color:#111}
+ .panel{box-shadow:none!important;border:0!important;padding:0!important;margin:0!important}
+ .slip{box-shadow:none!important;background:#fff!important;break-inside:avoid;margin:0}
+}
 </style>
 <section class="wrap hide" id="aboutWrap">
 <div class="panel" id="about">
@@ -180,6 +191,7 @@ var FAMILIES=[
  {name:"Emmanuel",color:"#111111",wear:"White"}
 ];
 var KEY="r43-greatjoy-reg";
+var HEAD='<div class="slip-head"><img src="images/logo-region43.png" alt="Region 43 Teens Affairs logo"><div>RCCG DTCE Region 43 Teens Affairs<b>Great Joy</b>Regional December Day Out · 26 Dec 2026</div><img src="images/logo-dtce.png" alt="DTCE Junior Church logo"></div>';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function view(v){var about=v==="about";$("register").classList.toggle("hide",about);$("aboutWrap").classList.toggle("hide",!about);$("tabReg").classList.toggle("on",!about);$("tabAbout").classList.toggle("on",about)}
@@ -193,16 +205,16 @@ function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>
 function makeId(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<5;i++)o+=c[Math.floor(Math.random()*c.length)];return "R43-GJ-"+o}
 function details(r){return "<dt>Reg. number</dt><dd>"+esc(r.id)+"</dd><dt>Name</dt><dd>"+esc(r.fullName)+"</dd><dt>Age</dt><dd>"+esc(r.age)+"</dd><dt>Province</dt><dd>"+esc(r.province)+"</dd><dt>Parish</dt><dd>"+esc(r.parish)+"</dd><dt>Guardian</dt><dd>"+esc(r.guardian)+" · "+esc(r.gphone)+"</dd>"}
 function renderStep2(r){
- $("step2").innerHTML='<div class="slip"><h3>Registration slip</h3><p style="margin:0;color:var(--muted)">Registered on '+esc(r.date)+'. Keep this number safe.</p><dl>'+details(r)+'<dt>Fee</dt><dd>'+FEE+'</dd></dl></div>'+
- '<h3 style="margin:0 0 12px">How would you like to pay?</h3><div class="choices">'+
+ $("step2").innerHTML='<div class="slip">'+HEAD+'<h3>Registration slip</h3><p style="margin:0;color:var(--muted)">Registered on '+esc(r.date)+'. Keep this number safe.</p><dl>'+details(r)+'<dt>Fee</dt><dd>'+FEE+'</dd></dl></div>'+
+ '<div class="noprint"><p style="margin:0 0 18px"><button class="btn white" type="button" onclick="window.print()">Print registration slip</button></p><h3 style="margin:0 0 12px">How would you like to pay?</h3><div class="choices">'+
  '<div class="choice"><h4>Pay now</h4><p style="margin:0 0 8px;font-size:14px;color:var(--muted)">Transfer '+FEE+' to:</p><p style="margin:0 0 12px;font-weight:700">'+esc(BANK.name)+'<br>'+esc(BANK.number)+'<br>'+esc(BANK.bank)+'</p><label for="ref">Transfer reference or sender name</label><input id="ref" placeholder="e.g. Adeyemi T."><p style="margin:14px 0 0"><button class="btn" id="payNow" type="button">I have paid</button></p></div>'+
- '<div class="choice"><h4>Pay on site</h4><p style="margin:0 0 14px;font-size:14px;color:var(--muted)">Bring '+FEE+' and pay at the check-in desk on 26 December.</p><button class="btn white" id="payLater" type="button">Pay on site</button></div></div>';
+ '<div class="choice"><h4>Pay on site</h4><p style="margin:0 0 14px;font-size:14px;color:var(--muted)">Bring '+FEE+' and pay at the check-in desk on 26 December.</p><button class="btn white" id="payLater" type="button">Pay on site</button></div></div></div>';
  $("payNow").onclick=function(){var ref=$("ref").value.trim();if(!ref){$("ref").focus();$("ref").style.boxShadow="4px 4px 0 var(--red)";return}r.pay="Paid by transfer (to be confirmed)";r.ref=ref;finish(r)};
  $("payLater").onclick=function(){r.pay="To pay on site";finish(r)};
 }
 function finish(r){var f=FAMILIES[hash(r.id+r.fullName)%FAMILIES.length];r.family=f.name;r.fcolor=f.color;r.fwear=f.wear;r.stage=3;save(r);renderStep3(r);step(3)}
 function renderStep3(r){
- $("step3").innerHTML='<div class="slip" style="background:#fff"><p style="margin:0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700">RCCG DTCE Region 43 Teens Affairs · Regional December Day Out</p><h3 style="margin-top:6px">Final slip: you\'re in!</h3>'+
+ $("step3").innerHTML='<div class="slip" style="background:#fff">'+HEAD+'<h3 style="margin-top:6px">Final slip: you\'re in!</h3>'+
  '<p style="margin:12px 0 4px;color:var(--muted)">Your family</p><span class="family" style="background:'+r.fcolor+'">'+esc(r.family)+'</span>'+
  '<dl>'+details(r)+'<dt>Payment</dt><dd>'+esc(r.pay)+(r.ref?' · Ref: '+esc(r.ref):'')+'</dd>'+
  '<dt>Dress code</dt><dd>'+esc(r.fwear)+' top (your family colour) with a Christmas touch: a Santa hat, tinsel or a Christmas accessory. Decent jeans, trousers or skirt and comfortable shoes.</dd>'+
@@ -216,6 +228,46 @@ $("regForm").addEventListener("submit",function(e){e.preventDefault();var d=new 
 if(location.hash==="#about")view("about");
 var saved=load();
 if(saved&&saved.stage===3){renderStep3(saved);step(3)}else if(saved&&saved.stage===2){renderStep2(saved);step(2)}
+})();
+</script>
+<script>
+/* Dither shader: each icon is drawn at low resolution with a light-to-dark gradient,
+   then every pixel is thresholded against an 8x8 Bayer matrix into a two-colour palette. */
+(function(){
+var BAYER=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+var ICONS={
+ iTree:{vw:34,vh:40,w:24,h:28,d:"M17 1 L29 15 H23 L31 25 H24 L33 35 H1 L10 25 H3 L11 15 H5 Z M14 35h6v5h-6z",lo:[13,92,43,255],hi:[70,232,120,255]},
+ iBell:{vw:36,vh:40,w:24,h:27,d:"M18 3 C9 3 7 11 7 19 C7 25 4 28 2 30 H34 C32 28 29 25 29 19 C29 11 27 3 18 3 Z M14 35a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",lo:[176,112,0,255],hi:[255,226,90,255]},
+ iSnow:{vw:40,vh:40,w:22,h:22,d:"M18 2h4v14l10-10 3 3-10 10h13v4H25l10 10-3 3-10-10v14h-4V26L8 36l-3-3 10-10H2v-4h13L5 9l3-3 10 10z",lo:[255,255,255,0],hi:[255,255,255,255]}
+};
+var cache={};
+function render(key){
+ if(cache[key])return cache[key];
+ var I=ICONS[key],c=document.createElement("canvas");c.width=I.w;c.height=I.h;
+ var x=c.getContext("2d");
+ x.save();x.scale(I.w/I.vw,I.h/I.vh);
+ var g=x.createLinearGradient(0,0,I.vw,I.vh);g.addColorStop(0,"#fff");g.addColorStop(.45,"#9a9a9a");g.addColorStop(1,"#141414");
+ x.fillStyle=g;x.fill(new Path2D(I.d));x.restore();
+ var im=x.getImageData(0,0,I.w,I.h),p=im.data;
+ for(var y=0;y<I.h;y++)for(var X=0;X<I.w;X++){
+  var i=(y*I.w+X)*4;
+  if(p[i+3]<110){p[i+3]=0;continue}
+  var lum=p[i]/255,t=(BAYER[(y%8)*8+(X%8)]+.5)/64,col=lum>t?I.hi:I.lo;
+  p[i]=col[0];p[i+1]=col[1];p[i+2]=col[2];p[i+3]=col[3];
+ }
+ x.putImageData(im,0,0);
+ return cache[key]=c.toDataURL();
+}
+try{
+ document.querySelectorAll(".bgfx svg").forEach(function(s){
+  var u=s.querySelector("use"),key=u&&(u.getAttribute("href")||"").slice(1);
+  if(!ICONS[key])return;
+  var img=new Image();img.src=render(key);img.alt="";
+  img.className=s.getAttribute("class")||"";img.style.cssText=s.getAttribute("style");
+  img.style.objectFit="contain";
+  s.replaceWith(img);
+ });
+}catch(e){}
 })();
 </script>
 </body>
