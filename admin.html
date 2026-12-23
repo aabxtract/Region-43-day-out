@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Great Joy Admin</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap');
+:root{--bg:#6e0a14;--paper:#ffffff;--ink:#111111;--muted:#555;--red:#d1132a;--red2:#a30d20;--green:#1f7a3d;--gold:#ffcf3f;--cream:#fff3e6;--line:#111111}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#4a060d}}
+:root[data-theme="dark"]{--bg:#4a060d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.5px);background-size:22px 22px;color:#fff;font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;line-height:1.45}
+</style>
+</head>
+<body>
+<header>
+<div style="max-width:1200px;margin:0 auto;padding:20px 16px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<div style="display:inline-flex;align-items:center;gap:12px;background:#fff;color:#111;border:3px solid #111;border-radius:16px;box-shadow:5px 5px 0 #111;padding:8px 16px 8px 10px;text-transform:uppercase">
+<span style="display:flex;gap:6px;align-items:center"><img src="images/logo-region43.png" alt="Region 43 logo" style="height:44px"><img src="images/logo-dtce.png" alt="DTCE logo" style="height:40px"></span>
+<span style="line-height:1.1"><span style="display:block;font-weight:700;font-size:18px">RCCG Region 43</span><span style="display:block;font-weight:700;font-size:11px;letter-spacing:2px;color:#d1132a">DTCE · Teens Affairs · Admin</span></span>
+</div>
+<h1 style="margin:0;font-family:'Bagel Fat One','Arial Black',Arial,sans-serif;font-weight:400;font-size:34px;text-shadow:3px 3px 0 #111">Great Joy registrations</h1>
+</div>
+</header>
+<style>
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+.panel{background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:22px;box-shadow:7px 7px 0 #111;padding:20px;margin-bottom:22px}
+.btn{font:inherit;font-weight:700;font-size:15px;border:3px solid var(--line);border-radius:999px;padding:10px 18px;background:var(--red);color:#fff;box-shadow:4px 4px 0 var(--line);cursor:pointer;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn.white{background:#fff;color:var(--ink)}.btn.green{background:var(--green)}.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.sm{font-size:13px;padding:6px 12px;box-shadow:3px 3px 0 var(--line);border-width:2px}
+.btn:disabled{opacity:.6}
+input,select{font:inherit;padding:10px 12px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:#fff;color:#111;border:3px solid #111;border-radius:18px;box-shadow:5px 5px 0 #111;padding:14px}
+.stat b{display:block;font-size:30px;font-family:'Bagel Fat One','Arial Black',Arial,sans-serif;font-weight:400}
+.stat span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input{flex:1;min-width:200px}
+.tablewrap{overflow-x:auto;border:3px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:1000px}
+th,td{padding:9px 10px;text-align:left;border-bottom:2px solid #eee;vertical-align:middle}
+th{background:var(--ink);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:1px;position:sticky;top:0}
+tr:hover td{background:var(--cream)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:2px solid #111;white-space:nowrap}
+.pill.paid{background:#c9f5d6}.pill.pending{background:#ffe9a8}.pill.unpaid{background:#ffd3d8}
+.fam{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #111;vertical-align:-1px;margin-right:6px}
+.hide{display:none!important}
+.err{color:var(--red);font-weight:700}
+.provs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.provs span{background:var(--cream);border:2px solid #111;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+</style>
+<main class="wrap">
+<section class="panel" id="login" style="max-width:440px">
+<h2 style="margin:0 0 6px;font-family:'Bagel Fat One','Arial Black',Arial,sans-serif;font-weight:400;color:var(--red)">Admin sign in</h2>
+<p style="margin:0 0 14px;color:var(--muted)">Enter the admin password set in Vercel.</p>
+<form id="loginForm" style="display:grid;gap:12px">
+<input type="password" id="pass" placeholder="Admin password" required autocomplete="current-password">
+<button class="btn" type="submit">Open dashboard</button>
+<p id="loginErr" class="err" style="margin:0"></p>
+</form>
+</section>
+
+<section id="dash" class="hide">
+<div class="stats">
+<div class="stat"><span>Registered</span><b id="stTotal">0</b></div>
+<div class="stat"><span>Paid</span><b id="stPaid" style="color:var(--green)">0</b></div>
+<div class="stat"><span>Transfer to confirm</span><b id="stPending" style="color:#b07800">0</b></div>
+<div class="stat"><span>Not paid</span><b id="stUnpaid" style="color:var(--red)">0</b></div>
+<div class="stat"><span>Checked in</span><b id="stIn">0</b></div>
+</div>
+<div class="panel">
+<div class="tools">
+<input id="q" placeholder="Search name, reg number, parish or phone">
+<select id="fProv"><option value="">All provinces</option><option>Osun Province 1</option><option>Osun Province 4</option><option>Osun Province 6</option><option>Osun Province 10</option><option>Osun Province 13</option><option>Osun Province 15</option><option>Regional Headquarters</option></select>
+<select id="fPay"><option value="">All payments</option><option value="paid">Paid</option><option value="pending">Transfer to confirm</option><option value="unpaid">Not paid</option></select>
+<button class="btn white sm" id="refresh" type="button">Refresh</button>
+<button class="btn green sm" id="export" type="button">Export to Excel</button>
+<a class="btn gold sm" href="verify.html?scan=1">Scan QR</a>
+<button class="btn white sm" id="logout" type="button">Sign out</button>
+</div>
+<div class="provs" id="provs"></div>
+<p id="count" style="margin:12px 0 8px;font-weight:700"></p>
+<div class="tablewrap"><table>
+<thead><tr><th>#</th><th>Reg no.</th><th>Name</th><th>Age</th><th>Gender</th><th>Province</th><th>Parish</th><th>Guardian</th><th>Guardian phone</th><th>Family</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p id="dashErr" class="err"></p>
+</div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(function(){
+var KEY="r43-admin-key",regs=[],$=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function key(){return sessionStorage.getItem(KEY)||""}
+function status(r){return r.paid?"paid":(r.payChoice==="Transfer"?"pending":"unpaid")}
+function statusLabel(r){return {paid:"Paid",pending:"Transfer to confirm",unpaid:"Not paid"}[status(r)]}
+function call(method,body){
+ return fetch("/api/admin",{method:method,headers:{"x-admin-key":key(),"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined})
+  .then(function(res){var ct=res.headers.get("content-type")||"";if(ct.indexOf("json")<0)throw new Error("Can't reach the database. This works once the site is deployed on Vercel with storage connected.");return res.json().then(function(j){if(!res.ok){var e=new Error(j.error||"Request failed");e.code=res.status;throw e}return j})});
+}
+function load(){
+ $("dashErr").textContent="";
+ return call("GET").then(function(j){regs=j.regs;$("login").classList.add("hide");$("dash").classList.remove("hide");render()})
+  .catch(function(e){if(e.code===401){sessionStorage.removeItem(KEY);$("dash").classList.add("hide");$("login").classList.remove("hide");$("loginErr").textContent="Wrong password."}else{($("dash").classList.contains("hide")?$("loginErr"):$("dashErr")).textContent=e.message}});
+}
+function filtered(){
+ var q=$("q").value.trim().toLowerCase(),p=$("fProv").value,s=$("fPay").value;
+ return regs.filter(function(r){
+  if(p&&r.province!==p)return false;
+  if(s&&status(r)!==s)return false;
+  if(q&&[r.fullName,r.id,r.parish,r.gphone,r.phone,r.guardian].join(" ").toLowerCase().indexOf(q)<0)return false;
+  return true;
+ });
+}
+function render(){
+ $("stTotal").textContent=regs.length;
+ $("stPaid").textContent=regs.filter(function(r){return status(r)==="paid"}).length;
+ $("stPending").textContent=regs.filter(function(r){return status(r)==="pending"}).length;
+ $("stUnpaid").textContent=regs.filter(function(r){return status(r)==="unpaid"}).length;
+ $("stIn").textContent=regs.filter(function(r){return r.checkedIn}).length;
+ var byProv={};regs.forEach(function(r){byProv[r.province]=(byProv[r.province]||0)+1});
+ $("provs").innerHTML=Object.keys(byProv).sort().map(function(k){return "<span>"+esc(k)+": "+byProv[k]+"</span>"}).join("");
+ var list=filtered();
+ $("count").textContent="Showing "+list.length+" of "+regs.length;
+ $("rows").innerHTML=list.map(function(r,i){
+  var st=status(r);
+  return "<tr><td>"+(i+1)+"</td><td><b>"+esc(r.id)+"</b></td><td>"+esc(r.fullName)+(r.checkedIn?' <span class="pill" style="background:#d9e8ff">In</span>':"")+"</td><td>"+esc(r.age)+"</td><td>"+esc(r.gender)+"</td><td>"+esc(r.province)+"</td><td>"+esc(r.parish)+"</td><td>"+esc(r.guardian)+"</td><td><a href=\"tel:"+esc(r.gphone)+"\">"+esc(r.gphone)+"</a></td><td><span class=\"fam\" style=\"background:"+esc(r.fcolor)+"\"></span>"+esc(r.family)+"</td><td>"+esc(r.payChoice||"Not chosen")+(r.ref?"<br><small>Ref: "+esc(r.ref)+"</small>":"")+"</td><td><span class=\"pill "+st+"\">"+statusLabel(r)+"</span></td><td>"+
+   (r.paid?'<button class="btn white sm" data-act="unpaid" data-id="'+esc(r.id)+'">Mark not paid</button>':'<button class="btn green sm" data-act="paid" data-id="'+esc(r.id)+'">Mark paid</button>')+"</td></tr>";
+ }).join("")||'<tr><td colspan="13" style="text-align:center;padding:24px;color:#777">No registrations yet</td></tr>';
+}
+$("rows").addEventListener("click",function(e){
+ var b=e.target.closest("button[data-act]");if(!b)return;
+ b.disabled=true;
+ call("POST",{id:b.dataset.id,action:b.dataset.act}).then(function(j){regs=regs.map(function(r){return r.id===j.reg.id?j.reg:r});render()})
+  .catch(function(err){b.disabled=false;$("dashErr").textContent=err.message});
+});
+["q","fProv","fPay"].forEach(function(id){$(id).addEventListener("input",render)});
+$("refresh").onclick=load;
+$("logout").onclick=function(){sessionStorage.removeItem(KEY);location.reload()};
+$("loginForm").onsubmit=function(e){e.preventDefault();sessionStorage.setItem(KEY,$("pass").value);$("loginErr").textContent="";load()};
+$("export").onclick=function(){
+ var rows=filtered().map(function(r,i){return {"#":i+1,"Reg number":r.id,"Full name":r.fullName,"Age":r.age,"Gender":r.gender,"Province":r.province,"Parish":r.parish,"Teen phone":r.phone,"Guardian":r.guardian,"Guardian phone":r.gphone,"Family":r.family,"Payment choice":r.payChoice||"Not chosen","Transfer ref":r.ref,"Status":statusLabel(r),"Paid at":r.paidAt?new Date(r.paidAt).toLocaleString("en-NG"):"","Checked in":r.checkedIn?"Yes":"No","Allergies or notes":r.notes,"Registered at":r.createdAt?new Date(r.createdAt).toLocaleString("en-NG"):""}});
+ if(typeof XLSX==="undefined"){
+  var cols=Object.keys(rows[0]||{"Reg number":1});var csv=[cols.join(",")].concat(rows.map(function(o){return cols.map(function(c){return '"'+String(o[c]==null?"":o[c]).replace(/"/g,'""')+'"'}).join(",")})).join("\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="great-joy-registrations.csv";a.click();return;
+ }
+ var ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();
+ ws["!cols"]=Object.keys(rows[0]||{}).map(function(k){return {wch:Math.max(10,k.length+2)}});
+ XLSX.utils.book_append_sheet(wb,ws,"Registrations");
+ XLSX.writeFile(wb,"great-joy-registrations.xlsx");
+};
+if(key())load();
+})();
+</script>
+</body>
+</html>

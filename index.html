@@ -13,6 +13,7 @@
 body{margin:0;background:var(--bg);background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.5px);background-size:22px 22px;color:#fff;font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;line-height:1.5}
 .fancy{font-family:"Bagel Fat One","Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:400}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -199,6 +200,17 @@ $("tabAbout").onclick=function(e){e.preventDefault();view("about")};
 $("goReg").onclick=function(e){e.preventDefault();view("register");$("register").scrollIntoView({behavior:"smooth"})};
 function step(n){["s1","s2","s3"].forEach(function(id,i){$(id).className=(i+1===n)?"on":""});$("regForm").classList.toggle("hide",n!==1);$("step2").classList.toggle("hide",n!==2);$("step3").classList.toggle("hide",n!==3)}
 function save(r){try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}}
+var OFFLINE=false;
+function api(path,data){
+ return fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+  .then(function(res){var ct=res.headers.get("content-type")||"";if(ct.indexOf("json")<0){OFFLINE=true;throw new Error("offline")}return res.json().then(function(j){if(!res.ok)throw new Error(j.error||"Something went wrong. Please try again.");return j})})
+  .catch(function(e){if(e instanceof TypeError){OFFLINE=true;throw new Error("offline")}throw e});
+}
+function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){btn.dataset.l=btn.textContent;btn.textContent=label||"Please wait..."}else if(btn.dataset.l){btn.textContent=btn.dataset.l}}
+function showErr(el,msg){var p=document.createElement("p");p.className="note";p.style.cssText="border-color:var(--red);color:var(--red);margin-top:12px";p.textContent=msg;var old=el.querySelector(".errnote");if(old)old.remove();p.classList.add("errnote");el.appendChild(p)}
+function payText(r){if(r.paid)return "Paid and confirmed";if(r.payChoice==="Transfer")return "Transfer sent, awaiting confirmation (Ref: "+r.ref+")";if(r.payChoice==="On site")return "To pay on site";return "Not paid"}
+function verifyUrl(r){return location.origin+location.pathname.replace(/[^\/]*$/,"")+"verify.html?id="+encodeURIComponent(r.id)+"&t="+encodeURIComponent(r.token||"")}
+function qrSvg(text){try{var q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return ""}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
 function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
 function makeId(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<5;i++)o+=c[Math.floor(Math.random()*c.length)];return "R43-GJ-"+o}
@@ -208,22 +220,41 @@ function renderStep2(r){
  '<div class="noprint"><p style="margin:0 0 18px"><button class="btn white" type="button" onclick="window.print()">Print registration slip</button></p><h3 style="margin:0 0 12px">How would you like to pay?</h3><div class="choices">'+
  '<div class="choice"><h4>Pay now</h4><p style="margin:0 0 8px;font-size:14px;color:var(--muted)">Transfer '+FEE+' to:</p><p style="margin:0 0 12px;font-weight:700">'+esc(BANK.name)+'<br>'+esc(BANK.number)+'<br>'+esc(BANK.bank)+'</p><label for="ref">Transfer reference or sender name</label><input id="ref" placeholder="e.g. Adeyemi T."><p style="margin:14px 0 0"><button class="btn" id="payNow" type="button">I have paid</button></p></div>'+
  '<div class="choice"><h4>Pay on site</h4><p style="margin:0 0 14px;font-size:14px;color:var(--muted)">Bring '+FEE+' and pay at the check-in desk on 26 December.</p><button class="btn white" id="payLater" type="button">Pay on site</button></div></div></div>';
- $("payNow").onclick=function(){var ref=$("ref").value.trim();if(!ref){$("ref").focus();$("ref").style.boxShadow="4px 4px 0 var(--red)";return}r.pay="Paid by transfer (to be confirmed)";r.ref=ref;finish(r)};
- $("payLater").onclick=function(){r.pay="To pay on site";finish(r)};
+ function choose(method,btn){
+  var ref=method==="now"?$("ref").value.trim():"";
+  if(method==="now"&&!ref){$("ref").focus();$("ref").style.boxShadow="4px 4px 0 var(--red)";return}
+  if(OFFLINE||r.offline){r.payChoice=method==="now"?"Transfer":"On site";r.ref=ref;return finish(r)}
+  busy(btn,true);
+  api("/api/pay",{id:r.id,token:r.token,method:method,ref:ref}).then(function(j){finish(Object.assign(r,j.reg))})
+   .catch(function(e){busy(btn,false);if(e.message==="offline"){r.offline=true;r.payChoice=method==="now"?"Transfer":"On site";r.ref=ref;return finish(r)}showErr($("step2"),e.message)});
+ }
+ $("payNow").onclick=function(){choose("now",this)};
+ $("payLater").onclick=function(){choose("site",this)};
 }
-function finish(r){var f=FAMILIES[hash(r.id+r.fullName)%FAMILIES.length];r.family=f.name;r.fcolor=f.color;r.fwear=f.wear;r.stage=3;save(r);renderStep3(r);step(3)}
+function finish(r){if(!r.family){var f=FAMILIES[hash(r.id+r.fullName)%FAMILIES.length];r.family=f.name;r.fcolor=f.color;r.fwear=f.wear}r.stage=3;save(r);renderStep3(r);step(3)}
 function renderStep3(r){
  $("step3").innerHTML='<div class="slip" style="background:#fff">'+HEAD+'<h3 style="margin-top:6px">Final slip: you\'re in!</h3>'+
  '<p style="margin:12px 0 4px;color:var(--muted)">Your family</p><span class="family" style="background:'+r.fcolor+'">'+esc(r.family)+'</span>'+
- '<dl>'+details(r)+'<dt>Payment</dt><dd>'+esc(r.pay)+(r.ref?' · Ref: '+esc(r.ref):'')+'</dd>'+
+ '<dl>'+details(r)+'<dt>Payment</dt><dd>'+esc(payText(r))+'</dd>'+
  '<dt>Dress code</dt><dd>'+esc(r.fwear)+' top (your family colour) with a Christmas touch: a Santa hat, tinsel or a Christmas accessory. Decent jeans, trousers or skirt and comfortable shoes.</dd>'+
  '<dt>Date</dt><dd>Saturday, 26 December 2026</dd><dt>Arrive by</dt><dd>8:00 AM at RCCG Breakthrough Cathedral, Osogbo</dd>'+
- '<dt>Bring</dt><dd>Bible, notebook and pen, water bottle, this slip and a happy heart</dd></dl></div>'+
- '<p class="note">Show this slip at the check-in desk. Take a screenshot or print it.</p>'+
+ '<dt>Bring</dt><dd>Bible, notebook and pen, water bottle, this slip and a happy heart</dd></dl>'+
+ (r.token&&!r.offline&&typeof qrcode!=="undefined"?'<div style="display:flex;align-items:center;gap:14px;margin-top:14px;border-top:3px solid var(--line);padding-top:12px"><div style="width:120px;height:120px;flex:none;background:#fff">'+qrSvg(verifyUrl(r))+'</div><p style="margin:0;font-size:14px"><b>Scan at check-in.</b> This QR code shows your registration and payment status to the Teens Affairs team.</p></div>':'')+
+ '</div>'+
+ '<p class="note">Show this slip at the check-in desk. Take a screenshot or print it.'+(r.token&&!r.offline?' <a href="'+esc(verifyUrl(r))+'" style="color:var(--red);font-weight:700">Check your payment status</a>':'')+'</p>'+
  '<div class="noprint" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="button" onclick="window.print()">Print or save slip</button><button class="btn white" type="button" id="another">Register another teen</button></div>';
  $("another").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}$("regForm").reset();step(1)};
 }
-$("regForm").addEventListener("submit",function(e){e.preventDefault();var d=new FormData(e.target),r={};d.forEach(function(v,k){r[k]=String(v).trim()});r.id=makeId();r.date=new Date().toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});r.stage=2;save(r);renderStep2(r);step(2)});
+$("regForm").addEventListener("submit",function(e){
+ e.preventDefault();var d=new FormData(e.target),r={},btn=e.target.querySelector("button[type=submit]");
+ d.forEach(function(v,k){r[k]=String(v).trim()});
+ function done(rec){rec.date=new Date(rec.createdAt||Date.now()).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});rec.stage=2;save(rec);renderStep2(rec);step(2)}
+ function local(){r.offline=true;r.id=makeId();done(r)}
+ if(OFFLINE)return local();
+ busy(btn,true,"Registering...");
+ api("/api/register",r).then(function(j){busy(btn,false);done(j.reg)})
+  .catch(function(err){busy(btn,false);if(err.message==="offline")return local();showErr(e.target,err.message)});
+});
 if(location.hash==="#about")view("about");
 var saved=load();
 if(saved&&saved.stage===3){renderStep3(saved);step(3)}else if(saved&&saved.stage===2){renderStep2(saved);step(2)}
