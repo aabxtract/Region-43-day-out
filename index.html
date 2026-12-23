@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Great Joy Day Out</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap');
+:root{--bg:#6e0a14;--bg2:#560710;--paper:#ffffff;--ink:#111111;--muted:#4a4a4a;--red:#d1132a;--red2:#a30d20;--cream:#fff3e6;--gold:#ffcf3f;--line:#111111}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#4a060d;--bg2:#36040a;--paper:#ffffff;--ink:#111111;--muted:#4a4a4a;--red:#d1132a;--red2:#a30d20;--cream:#fff3e6;--gold:#ffcf3f;--line:#111111}}
+:root[data-theme="dark"]{--bg:#4a060d;--bg2:#36040a;--paper:#ffffff;--ink:#111111;--muted:#4a4a4a;--red:#d1132a;--red2:#a30d20;--cream:#fff3e6;--gold:#ffcf3f;--line:#111111}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.5px);background-size:22px 22px;color:#fff;font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;line-height:1.5}
+.fancy{font-family:"Bagel Fat One","Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:400}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="dG" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#2fbf5f"/><rect width="1" height="1" fill="#0f5c2b"/><rect x="1" y="1" width="1" height="1" fill="#0f5c2b"/></pattern>
+<pattern id="dY" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#ffd94a"/><rect width="1" height="1" fill="#b87a00"/><rect x="1" y="1" width="1" height="1" fill="#b87a00"/></pattern>
+<pattern id="dW" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#ffffff"/><rect x="1" y="1" width="1" height="1" fill="#ffffff"/></pattern>
+<symbol id="iTree" viewBox="0 0 34 40"><path d="M17 1 L29 15 H23 L31 25 H24 L33 35 H1 L10 25 H3 L11 15 H5 Z"/><rect x="14" y="35" width="6" height="5"/></symbol>
+<symbol id="iBell" viewBox="0 0 36 40"><path d="M18 3 C9 3 7 11 7 19 C7 25 4 28 2 30 H34 C32 28 29 25 29 19 C29 11 27 3 18 3 Z"/><circle cx="18" cy="35" r="4"/></symbol>
+<symbol id="iSnow" viewBox="0 0 40 40"><path d="M18 2h4v14l10-10 3 3-10 10h13v4H25l10 10-3 3-10-10v14h-4V26L8 36l-3-3 10-10H2v-4h13L5 9l3-3 10 10z"/></symbol>
+</defs>
+</svg>
+<style>
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx svg{position:absolute;opacity:.55;image-rendering:pixelated;animation:floaty 9s ease-in-out infinite}
+.bgfx svg.snow{opacity:.45}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(6deg)}}
+@media (prefers-reduced-motion: reduce){.bgfx svg{animation:none}}
+header,nav,main,section,footer{position:relative;z-index:1}
+</style>
+<div class="bgfx" aria-hidden="true">
+<svg style="left:4%;top:8%;width:56px;height:66px;animation-duration:10s"><use href="#iTree" fill="url(#dG)"/></svg>
+<svg style="left:86%;top:12%;width:46px;height:52px;animation-duration:8s;animation-delay:-2s"><use href="#iBell" fill="url(#dY)"/></svg>
+<svg class="snow" style="left:70%;top:4%;width:30px;height:30px;animation-duration:7s"><use href="#iSnow" fill="url(#dW)"/></svg>
+<svg class="snow" style="left:18%;top:30%;width:24px;height:24px;animation-duration:11s;animation-delay:-4s"><use href="#iSnow" fill="url(#dW)"/></svg>
+<svg style="left:90%;top:42%;width:70px;height:82px;animation-duration:12s;animation-delay:-3s"><use href="#iTree" fill="url(#dG)"/></svg>
+<svg style="left:2%;top:52%;width:52px;height:58px;animation-duration:9s;animation-delay:-5s"><use href="#iBell" fill="url(#dY)"/></svg>
+<svg class="snow" style="left:80%;top:66%;width:34px;height:34px;animation-duration:10s;animation-delay:-1s"><use href="#iSnow" fill="url(#dW)"/></svg>
+<svg class="snow" style="left:8%;top:78%;width:28px;height:28px;animation-duration:8s;animation-delay:-6s"><use href="#iSnow" fill="url(#dW)"/></svg>
+<svg style="left:12%;top:88%;width:60px;height:70px;animation-duration:11s;animation-delay:-2s"><use href="#iTree" fill="url(#dG)"/></svg>
+<svg style="left:84%;top:86%;width:44px;height:50px;animation-duration:9s;animation-delay:-7s"><use href="#iBell" fill="url(#dY)"/></svg>
+<svg class="snow" style="left:48%;top:2%;width:22px;height:22px;animation-duration:9s;animation-delay:-3s"><use href="#iSnow" fill="url(#dW)"/></svg>
+<svg class="snow" style="left:55%;top:94%;width:26px;height:26px;animation-duration:12s;animation-delay:-5s"><use href="#iSnow" fill="url(#dW)"/></svg>
+</div>
+<header>
+<div style="max-width:760px;margin:0 auto;padding:28px 16px 8px;text-align:center">
+<div style="display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111;border:3px solid #111;border-radius:16px;box-shadow:5px 5px 0 #111;padding:8px 14px;font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase">
+<span id="logo1" style="width:40px;height:40px;border:2px dashed #d1132a;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:#d1132a;letter-spacing:0;position:relative;overflow:hidden">LOGO<img src="images/logo-1.png" alt="Church logo" onerror="this.remove()" onload="this.parentNode.style.border='0'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff"></span>
+<span>RCCG · DTCE Region 43 · Teens Affairs</span>
+<span id="logo2" style="width:40px;height:40px;border:2px dashed #d1132a;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:#d1132a;letter-spacing:0;position:relative;overflow:hidden">LOGO<img src="images/logo-2.png" alt="Church logo" onerror="this.remove()" onload="this.parentNode.style.border='0'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff"></span>
+</div>
+<p style="margin:22px 0 0;color:#ffcf3f;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:13px">Regional December Day Out 2026</p>
+<h1 class="fancy" style="margin:4px 0 6px;font-size:64px;line-height:1;color:#fff;text-shadow:4px 4px 0 #111">Great Joy</h1>
+<p style="margin:0 auto 18px;max-width:500px;font-style:italic;color:#ffe9ec">"I bring you good tidings of great joy, which shall be to all people." Luke 2:10 (KJV)</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<span style="background:#ffcf3f;color:#111;border:3px solid #111;border-radius:999px;box-shadow:4px 4px 0 #111;padding:6px 14px;font-weight:700">Saturday, 26 December 2026</span>
+<span style="background:#fff;color:#111;border:3px solid #111;border-radius:999px;box-shadow:4px 4px 0 #111;padding:6px 14px;font-weight:700">RCCG Breakthrough Cathedral, Osogbo</span>
+</div>
+</div>
+</header>
+
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.tabs{display:flex;gap:10px;justify-content:center;margin:26px 0 20px}
+.tab{font:inherit;font-weight:700;font-size:16px;padding:10px 22px;border:3px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--line);cursor:pointer;text-decoration:none}
+.tab.on{background:var(--red);color:#fff}
+.tab:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.panel{background:var(--paper);color:var(--ink);border:3px solid var(--line);box-shadow:8px 8px 0 #111;padding:24px;margin:0 0 30px}
+h2{font-family:"Bagel Fat One","Arial Black",Arial,sans-serif;font-weight:400;color:var(--red);margin:0 0 6px;font-size:32px;line-height:1.1}
+.sub{color:var(--muted);margin:0 0 18px}
+form{display:grid;gap:16px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border:3px solid var(--line);background:#fff;color:var(--ink);font:inherit;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:4px 4px 0 var(--red)}
+.row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+@media (max-width:540px){.row{grid-template-columns:1fr}h1.fancy{font-size:50px!important}}
+.btn{font:inherit;font-weight:700;font-size:16px;border:3px solid var(--line);padding:13px 22px;background:var(--red);color:#fff;box-shadow:5px 5px 0 var(--line);cursor:pointer}
+.btn:hover{background:var(--red2)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--line)}
+.btn.white{background:#fff;color:var(--ink)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.steps{display:flex;gap:8px;margin:0 0 20px;font-size:13px;font-weight:700}
+.steps span{flex:1;text-align:center;padding:7px 4px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.steps span.on{background:var(--red);color:#fff}
+.hide{display:none!important}
+.note{background:var(--cream);border:2px solid var(--line);padding:10px 12px;font-size:14px;color:var(--ink);border-radius:12px}
+.panel{border-radius:24px}
+input,select,textarea{border-radius:14px!important}
+.btn,.tab,.steps span{border-radius:999px}
+</style>
+<nav class="wrap tabs" aria-label="Pages">
+<a href="#register" class="tab on" id="tabReg">Register</a>
+<a href="#about" class="tab" id="tabAbout">About the day out</a>
+</nav>
+
+<main class="wrap">
+<section class="panel" id="register">
+<h2>Register a teen</h2>
+<p class="sub">Open to teenagers aged 13 to 19 across Region 43. Register, get your slip, choose how to pay, then get your final slip with your family and dress code.</p>
+<div class="steps"><span class="on" id="s1">1. Register</span><span id="s2">2. Pay</span><span id="s3">3. Final slip</span></div>
+<form id="regForm" autocomplete="on">
+<div><label for="fullName">Full name</label><input id="fullName" name="fullName" required placeholder="Surname first, e.g. Adeyemi Tolulope"></div>
+<div class="row">
+<div><label for="age">Age</label><input id="age" name="age" type="number" min="13" max="19" required placeholder="13 to 19"></div>
+<div><label for="gender">Gender</label><select id="gender" name="gender" required><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+</div>
+<div class="row">
+<div><label for="province">Province</label><select id="province" name="province" required><option value="">Select province</option><option>Osun Province 1</option><option>Osun Province 4</option><option>Osun Province 6</option><option>Osun Province 10</option><option>Osun Province 13</option><option>Osun Province 15</option><option>Regional Headquarters</option></select></div>
+<div><label for="parish">Parish</label><input id="parish" name="parish" required placeholder="Name of your parish"></div>
+</div>
+<div><label for="phone">Your phone number (optional)</label><input id="phone" name="phone" type="tel" placeholder="080..."></div>
+<div class="row">
+<div><label for="guardian">Parent or guardian's name</label><input id="guardian" name="guardian" required></div>
+<div><label for="gphone">Parent or guardian's phone</label><input id="gphone" name="gphone" type="tel" required placeholder="080..."></div>
+</div>
+<div><label for="notes">Allergies or anything we should know (optional)</label><textarea id="notes" name="notes" rows="2"></textarea></div>
+<div><button class="btn" type="submit">Register and get my slip</button></div>
+</form>
+<div id="step2" class="hide"></div>
+<div id="step3" class="hide"></div>
+</section>
+</main>
+
+<style>
+.slip,.choice,.box{border-radius:18px}
+.family{border-radius:14px}
+.slip{border:3px solid var(--line);background:var(--cream);padding:18px;margin:0 0 20px;box-shadow:5px 5px 0 var(--line)}
+.slip h3{margin:0 0 4px;font-family:"Bagel Fat One","Arial Black",Arial,sans-serif;font-weight:400;color:var(--red);font-size:24px}
+.slip dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
+.slip dt{color:var(--muted)}
+.slip dd{margin:0;font-weight:700}
+.choices{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+@media (max-width:540px){.choices{grid-template-columns:1fr}}
+.choice{border:3px solid var(--line);padding:16px;background:#fff;box-shadow:5px 5px 0 var(--line)}
+.choice h4{margin:0 0 6px;font-size:18px}
+.family{font-family:"Bagel Fat One","Arial Black",Arial,sans-serif;font-size:32px;margin:4px 0;display:inline-block;padding:4px 12px;border:3px solid var(--line);color:#fff}
+.about-grid{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:540px){.about-grid{grid-template-columns:1fr}}
+.box{border:3px solid var(--line);padding:16px;background:#fff;box-shadow:5px 5px 0 var(--line)}
+.box.red{background:var(--red);color:#fff}
+.box.gold{background:var(--gold)}
+.box h3{margin:0 0 6px;font-size:18px}
+.box p{margin:0}
+footer{text-align:center;color:#ffd9de;font-size:13px;padding:6px 16px 40px}
+@media print{header,nav,footer,.steps,.noprint{display:none!important}body{background:#fff}.panel{box-shadow:none;border:0;padding:0}}
+</style>
+<section class="wrap hide" id="aboutWrap">
+<div class="panel" id="about">
+<h2>About the day out</h2>
+<p class="sub">Great Joy is the Region 43 Teens Affairs Regional December Day Out, held at RCCG Breakthrough Cathedral, Osogbo, our Regional Headquarters, on Saturday, 26 December 2026.</p>
+<p style="margin:0 0 6px">The theme comes from the angel's message to the shepherds in Luke 2:10. We're gathering teens from every province to celebrate the joy of Christ's birth together: worship, the Word, games, fellowship and plenty of Christmas cheer.</p>
+<div class="about-grid">
+<div class="box red"><h3>Who can come</h3><p>Teenagers aged 13 to 19 from Osun Provinces 1, 4, 6, 10, 13, 15 and the Regional Headquarters.</p></div>
+<div class="box gold"><h3>When and where</h3><p>Saturday, 26 December 2026. RCCG Breakthrough Cathedral, Osogbo (Regional Headquarters). Arrive by 8:00 AM.</p></div>
+<div class="box"><h3>Families</h3><p>Every teen is placed in a family when they register. Each family has a colour, and you'll compete together all day.</p></div>
+<div class="box"><h3>Fee</h3><p>₦[fee] per teen. Pay by transfer when you register, or pay at the check-in desk on the day.</p></div>
+<div class="box"><h3>What to bring</h3><p>Bible, notebook and pen, water bottle, your final slip and a happy heart.</p></div>
+<div class="box"><h3>Questions</h3><p>Reach the Teens Affairs coordinator in your province, or call [contact number].</p></div>
+</div>
+<p style="margin:22px 0 0"><a href="#register" class="btn" id="goReg" style="display:inline-block;text-decoration:none">Register now</a></p>
+</div>
+</section>
+<footer>RCCG DTCE Region 43 Teens Affairs · Regional December Day Out 2026 · Great Joy</footer>
+
+<script>
+(function(){
+var FEE="₦[fee]"; // TODO: set fee
+var BANK={name:"[Account name]",number:"[Account number]",bank:"[Bank name]"}; // TODO: set bank details
+var FAMILIES=[
+ {name:"Bethlehem",color:"#d1132a",wear:"Red"},
+ {name:"Nazareth",color:"#1f7a3d",wear:"Green"},
+ {name:"Star of the East",color:"#c98a00",wear:"Gold or yellow"},
+ {name:"Shepherds",color:"#2b5bb5",wear:"Blue"},
+ {name:"Wise Men",color:"#6b2fa6",wear:"Purple"},
+ {name:"Emmanuel",color:"#111111",wear:"White"}
+];
+var KEY="r43-greatjoy-reg";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function view(v){var about=v==="about";$("register").classList.toggle("hide",about);$("aboutWrap").classList.toggle("hide",!about);$("tabReg").classList.toggle("on",!about);$("tabAbout").classList.toggle("on",about)}
+$("tabReg").onclick=function(e){e.preventDefault();view("register")};
+$("tabAbout").onclick=function(e){e.preventDefault();view("about")};
+$("goReg").onclick=function(e){e.preventDefault();view("register");$("register").scrollIntoView({behavior:"smooth"})};
+function step(n){["s1","s2","s3"].forEach(function(id,i){$(id).className=(i+1===n)?"on":""});$("regForm").classList.toggle("hide",n!==1);$("step2").classList.toggle("hide",n!==2);$("step3").classList.toggle("hide",n!==3)}
+function save(r){try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+function makeId(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<5;i++)o+=c[Math.floor(Math.random()*c.length)];return "R43-GJ-"+o}
+function details(r){return "<dt>Reg. number</dt><dd>"+esc(r.id)+"</dd><dt>Name</dt><dd>"+esc(r.fullName)+"</dd><dt>Age</dt><dd>"+esc(r.age)+"</dd><dt>Province</dt><dd>"+esc(r.province)+"</dd><dt>Parish</dt><dd>"+esc(r.parish)+"</dd><dt>Guardian</dt><dd>"+esc(r.guardian)+" · "+esc(r.gphone)+"</dd>"}
+function renderStep2(r){
+ $("step2").innerHTML='<div class="slip"><h3>Registration slip</h3><p style="margin:0;color:var(--muted)">Registered on '+esc(r.date)+'. Keep this number safe.</p><dl>'+details(r)+'<dt>Fee</dt><dd>'+FEE+'</dd></dl></div>'+
+ '<h3 style="margin:0 0 12px">How would you like to pay?</h3><div class="choices">'+
+ '<div class="choice"><h4>Pay now</h4><p style="margin:0 0 8px;font-size:14px;color:var(--muted)">Transfer '+FEE+' to:</p><p style="margin:0 0 12px;font-weight:700">'+esc(BANK.name)+'<br>'+esc(BANK.number)+'<br>'+esc(BANK.bank)+'</p><label for="ref">Transfer reference or sender name</label><input id="ref" placeholder="e.g. Adeyemi T."><p style="margin:14px 0 0"><button class="btn" id="payNow" type="button">I have paid</button></p></div>'+
+ '<div class="choice"><h4>Pay on site</h4><p style="margin:0 0 14px;font-size:14px;color:var(--muted)">Bring '+FEE+' and pay at the check-in desk on 26 December.</p><button class="btn white" id="payLater" type="button">Pay on site</button></div></div>';
+ $("payNow").onclick=function(){var ref=$("ref").value.trim();if(!ref){$("ref").focus();$("ref").style.boxShadow="4px 4px 0 var(--red)";return}r.pay="Paid by transfer (to be confirmed)";r.ref=ref;finish(r)};
+ $("payLater").onclick=function(){r.pay="To pay on site";finish(r)};
+}
+function finish(r){var f=FAMILIES[hash(r.id+r.fullName)%FAMILIES.length];r.family=f.name;r.fcolor=f.color;r.fwear=f.wear;r.stage=3;save(r);renderStep3(r);step(3)}
+function renderStep3(r){
+ $("step3").innerHTML='<div class="slip" style="background:#fff"><p style="margin:0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700">RCCG DTCE Region 43 Teens Affairs · Regional December Day Out</p><h3 style="margin-top:6px">Final slip: you\'re in!</h3>'+
+ '<p style="margin:12px 0 4px;color:var(--muted)">Your family</p><span class="family" style="background:'+r.fcolor+'">'+esc(r.family)+'</span>'+
+ '<dl>'+details(r)+'<dt>Payment</dt><dd>'+esc(r.pay)+(r.ref?' · Ref: '+esc(r.ref):'')+'</dd>'+
+ '<dt>Dress code</dt><dd>'+esc(r.fwear)+' top (your family colour) with a Christmas touch: a Santa hat, tinsel or a Christmas accessory. Decent jeans, trousers or skirt and comfortable shoes.</dd>'+
+ '<dt>Date</dt><dd>Saturday, 26 December 2026</dd><dt>Arrive by</dt><dd>8:00 AM at RCCG Breakthrough Cathedral, Osogbo</dd>'+
+ '<dt>Bring</dt><dd>Bible, notebook and pen, water bottle, this slip and a happy heart</dd></dl></div>'+
+ '<p class="note">Show this slip at the check-in desk. Take a screenshot or print it.</p>'+
+ '<div class="noprint" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="button" onclick="window.print()">Print or save slip</button><button class="btn white" type="button" id="another">Register another teen</button></div>';
+ $("another").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}$("regForm").reset();step(1)};
+}
+$("regForm").addEventListener("submit",function(e){e.preventDefault();var d=new FormData(e.target),r={};d.forEach(function(v,k){r[k]=String(v).trim()});r.id=makeId();r.date=new Date().toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});r.stage=2;save(r);renderStep2(r);step(2)});
+if(location.hash==="#about")view("about");
+var saved=load();
+if(saved&&saved.stage===3){renderStep3(saved);step(3)}else if(saved&&saved.stage===2){renderStep2(saved);step(2)}
+})();
+</script>
+</body>
+</html>
