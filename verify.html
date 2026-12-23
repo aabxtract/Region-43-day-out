@@ -71,7 +71,7 @@ video{width:100%;border:3px solid #111;border-radius:16px;background:#000}
 var KEY="r43-admin-key",$=function(id){return document.getElementById(id)},stream=null,cur=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function key(){return sessionStorage.getItem(KEY)||""}
-function json(res){var ct=res.headers.get("content-type")||"";if(ct.indexOf("json")<0)throw new Error("Can't reach the database. This works once the site is deployed on Vercel with storage connected.");return res.json().then(function(j){if(!res.ok){var e=new Error(j.error||"Request failed");e.code=res.status;throw e}return j})}
+function json(res){var ct=res.headers.get("content-type")||"";if(ct.indexOf("json")<0)throw new Error("Can't reach the database. This works once the site is deployed on Cloudflare Pages with the D1 database connected.");return res.json().then(function(j){if(!res.ok){var e=new Error(j.error||"Request failed");e.code=res.status;throw e}return j})}
 function staffUI(){var on=!!key();$("staffOut").classList.toggle("hide",on);$("staffIn").classList.toggle("hide",!on)}
 function check(id,t){
  $("staffErr").textContent="";

@@ -7,10 +7,13 @@ Registration site for RCCG DTCE Region 43 Teens Affairs. Saturday, 26 December 2
 - `/admin.html` admin table, mark paid or not paid, export to Excel (password protected)
 - `/verify.html` QR check page: shows registration and payment status; signed-in team can confirm payment and check teens in
 
-## Setup on Vercel (one time)
-1. Import this repo in Vercel and deploy.
-2. In the project, open **Storage → Create Database → Upstash (Redis)**, connect it to this project. Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` for you.
-3. In **Settings → Environment Variables**, add `ADMIN_PASSWORD` with a strong password only the team knows.
-4. Redeploy so the new variables take effect.
+## Setup on Cloudflare Pages (one time)
+1. In the Cloudflare dashboard, open **Workers & Pages → Create → Pages → Connect to Git**, pick this repo. Framework preset: **None**, build command: empty, build output directory: `/`. Deploy.
+2. Open **Storage & Databases → D1 → Create database**, name it `great-joy`. The tables are created automatically on first use.
+3. In the Pages project, open **Settings → Bindings → Add → D1 database**. Variable name `DB`, database `great-joy`.
+4. In **Settings → Variables and Secrets**, add `ADMIN_PASSWORD` as a **Secret** with a strong password only the team knows.
+5. **Deployments → Retry deployment** (or push a commit) so the binding and secret take effect.
 
-Fill in the fee and bank details at the top of the script in `index.html` (`FEE` and `BANK`).
+The API lives in `functions/api/` (Cloudflare Pages Functions) with shared helpers in `lib/db.js`.
+
+Bank details for transfers are at the top of the script in `index.html` (`BANK`).

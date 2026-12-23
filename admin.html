@@ -55,7 +55,7 @@ tr:hover td{background:var(--cream)}
 <main class="wrap">
 <section class="panel" id="login" style="max-width:440px">
 <h2 style="margin:0 0 6px;font-family:'Bagel Fat One','Arial Black',Arial,sans-serif;font-weight:400;color:var(--red)">Admin sign in</h2>
-<p style="margin:0 0 14px;color:var(--muted)">Enter the admin password set in Vercel.</p>
+<p style="margin:0 0 14px;color:var(--muted)">Enter the admin password set in Cloudflare.</p>
 <form id="loginForm" style="display:grid;gap:12px">
 <input type="password" id="pass" placeholder="Admin password" required autocomplete="current-password">
 <button class="btn" type="submit">Open dashboard</button>
@@ -102,7 +102,7 @@ function status(r){return r.paid?"paid":(r.payChoice==="Transfer"?"pending":"unp
 function statusLabel(r){return {paid:"Paid",pending:"Transfer to confirm",unpaid:"Not paid"}[status(r)]}
 function call(method,body){
  return fetch("/api/admin",{method:method,headers:{"x-admin-key":key(),"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined})
-  .then(function(res){var ct=res.headers.get("content-type")||"";if(ct.indexOf("json")<0)throw new Error("Can't reach the database. This works once the site is deployed on Vercel with storage connected.");return res.json().then(function(j){if(!res.ok){var e=new Error(j.error||"Request failed");e.code=res.status;throw e}return j})});
+  .then(function(res){var ct=res.headers.get("content-type")||"";if(ct.indexOf("json")<0)throw new Error("Can't reach the database. This works once the site is deployed on Cloudflare Pages with the D1 database connected.");return res.json().then(function(j){if(!res.ok){var e=new Error(j.error||"Request failed");e.code=res.status;throw e}return j})});
 }
 function load(){
  $("dashErr").textContent="";
